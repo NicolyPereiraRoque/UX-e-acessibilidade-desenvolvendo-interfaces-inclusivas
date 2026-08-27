@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Segurança Digital para Idosos</title>
+    <style>
+        :root {
+            --bg-color: #f0f4f8;
+            --card-bg: #ffffff;
+            --text-color: #1a202c;
+            --text-muted: #4a5568;
+            --primary-color: #1d4ed8;
+            --primary-hover: #1e40af;
+            --accent-color: #059669;
+            --danger-color: #dc2626;
+            --danger-bg: #fef2f2;
+            --warning-bg: #fffbeb;
+            --warning-border: #f59e0b;
+            --border-color: #cbd5e1;
+            --shadow-color: rgba(0, 0, 0, 0.08);
+            --font-size-base: 20px;
+        }
+
+        /* HACK DE CSS PURO PARA ALTO CONTRASTE */
+        #contrast-toggle:checked ~ div.page-wrapper {
+            --bg-color: #000000;
+            --card-bg: #121212;
+            --text-color: #ffffff;
+            --text-muted: #e2e8f0;
+            --primary-color: #facc15;
+            --primary-hover: #eab308;
+            --accent-color: #4ade80;
+            --danger-color: #ff4d4d;
+            --danger-bg: #2a0808;
+            --warning-bg: #2a2000;
+            --warning-border: #facc15;
+            --border-color: #ffffff;
+            --shadow-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            background-color: #000;
+            line-height: 1.7;
+            font-size: var(--font-size-base);
+        }
+
+        .page-wrapper {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding-bottom: 60px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Foco acessível para navegação por teclado */
+        :focus {
+            outline: 4px solid var(--primary-color);
+            outline-offset: 3px;
+        }
+
+        .top-bar {
+            background-color: var(--card-bg);
+            border-bottom: 3px solid var(--border-color);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .contrast-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-weight: bold;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            min-height: 50px;
+            user-select: none;
+        }
+
+        #contrast-toggle:checked ~ div.page-wrapper .contrast-label {
+            color: #000000;
+        }
+
+        .hidden-checkbox {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 16px;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+            color: #ffffff;
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 25px var(--shadow-color);
+            border: 3px solid var(--border-color);
+        }
+
+        #contrast-toggle:checked ~ div.page-wrapper .hero-banner {
+            background: #18181b;
+            color: #ffffff;
+        }
+
+        .hero-banner h1 {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .hero-banner p {
+            font-size: 1.25rem;
+            margin-bottom: 25px;
+            opacity: 0.95;
+        }
+
+        .btn-help-now {
+            display: inline-block;
+            background-color: var(--danger-color);
+            color: #ffffff !important;
+            font-size: 1.35rem;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 18px 32px;
+            border-radius: 14px;
+            border: 3px solid #ffffff;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-help-now:hover, .btn-help-now:focus {
+            transform: scale(1.03);
+        }
+
+        .section-block {
+            background-color: var(--card-bg);
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 30px;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 4px 12px var(--shadow-color);
+        }
+
+        .section-title {
+            font-size: 1.7rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 4px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .tips-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .tip-card {
+            background-color: var(--bg-color);
+            border-left: 8px solid var(--accent-color);
+            padding: 20px;
+            border-radius: 12px;
+            border-top: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tip-number {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        #contrast-toggle:checked ~ div.page-wrapper .tip-number {
+            color: #000000;
+        }
+
+        .tip-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        .tip-card p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+        }
+
+        .rights-text-box {
+            background-color: var(--bg-color);
+            padding: 20px;
+            border-radius: 14px;
+            border: 2px solid var(--border-color);
+            margin-bottom: 15px;
+        }
+
+        .rights-text-box h3 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .rights-text-box p {
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+
+        .alert-card {
+            background-color: var(--danger-bg);
+            border: 2px solid var(--danger-color);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .alert-card-title {
+            font-weight: bold;
+            font-size: 1.25rem;
+            color: var(--danger-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .alert-card p {
+            font-size: 1.1rem;
+            color: var(--text-color);
+        }
+
+        .emergency-section {
+            background-color: var(--warning-bg);
+            border: 3px solid var(--warning-border);
+            border-radius: 18px;
+            padding: 28px;
+            text-align: center;
+        }
+
+        .emergency-section h2 {
+            font-size: 1.8rem;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+
+        .emergency-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn-call {
+            display: block;
+            width: 100%;
+            background-color: var(--danger-color);
+            color: #ffffff !important;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 16px;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .btn-call.secondary {
+            background-color: var(--primary-color);
+        }
+
+        #contrast-toggle:checked ~ div.page-wrapper .btn-call.secondary {
+            color: #000000 !important;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--text-muted);
+            font-size: 1rem;
+            border-top: 2px solid var(--border-color);
+            margin-top: 40px;
+        }
+
+        /* Responsive adjustments */
+        @media (min-width: 640px) {
+            .emergency-buttons {
+                flex-direction: row;
+            }
+            .btn-call {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Alternador de Alto Contraste sem JavaScript -->
+    <input type="checkbox" id="contrast-toggle" class="hidden-checkbox">
+
+    <div class="page-wrapper">
+
+        <div class="top-bar" role="region" aria-label="Acessibilidade">
+            <strong>🔒 Guia de Segurança Digital</strong>
+            <label for="contrast-toggle" class="contrast-label">
+                👁️ Alternar Alto Contraste
+            </label>
+        </div>
+
+        <div class="container">
+
+            <section class="hero-banner" id="inicio">
+                <h1>Sua Segurança Digital em Primeiro Lugar</h1>
+                <p>Dicas simples e diretas para usar a internet e o celular com tranquilidade.</p>
+                <a href="#ajuda" class="btn-help-now">
+                    🆘 Preciso de Ajuda Agora!
+                </a>
+            </section>
+
+            <section class="section-block" id="dicas">
+                <h2 class="section-title">💡 Dicas Importantes</h2>
+                <div class="tips-grid">
+                    
+                    <div class="tip-card">
+                        <span class="tip-number">Dica 1 de 3</span>
+                        <h3>Nunca passe senhas ou códigos por telefone</h3>
+                        <p>O seu banco ou lojas NUNCA pedem senhas ou códigos recebidos por mensagem (SMS). Se pedirem, desligue a ligação imediatamente!</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <span class="tip-number">Dica 2 de 3</span>
+                        <h3>Ligue para o número antigo se pedirem dinheiro</h3>
+                        <p>Se alguém enviar mensagem no WhatsApp dizendo que trocou de número e pedir Pix urgente (mesmo dizendo ser seu filho ou parente), não pague. Ligue para o número que você já tinha guardado para confirmar.</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <span class="tip-number">Dica 3 de 3</span>
+                        <h3>Confira o nome na tela antes de pagar o Pix</h3>
+                        <p>Na hora de fazer qualquer transferência Pix, leia com atenção o nome da pessoa que aparece na tela antes de digitar a sua senha.</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="section-block" id="direitos">
+                <h2 class="section-title">⚖️ Seus Direitos na Internet</h2>
+                <p style="margin-bottom: 15px;">A lei protege você também no mundo digital. Conheça seus principais direitos:</p>
+
+                <div class="rights-text-box">
+                    <h3>1. Direito ao Atendimento Humano</h3>
+                    <p>Você tem o direito de ser atendido por uma pessoa de verdade em bancos e empresas se não conseguir resolver pelo celular ou pela internet.</p>
+                </div>
+
+                <div class="rights-text-box">
+                    <h3>2. Proteção aos seus Dados Pessoais (LGPD)</h3>
+                    <p>Seus dados (CPF, telefone, endereço) são seus. Nenhuma empresa pode vender ou repassar suas informações para terceiros sem a sua permissão expressa.</p>
+                </div>
+
+                <div class="rights-text-box">
+                    <h3>3. Direito de Contestar Cobranças Falsas</h3>
+                    <p>Se for vítima de um golpe ou PIX fraudulento, os bancos são obrigados por lei a analisar o caso e tentar reaver o seu dinheiro (Mecanismo Especial de Devolução do Banco Central).</p>
+                </div>
+
+                <div class="rights-text-box">
+                    <h3>4. Informações Claras e Sem "Pegadinhas"</h3>
+                    <p>Mensagens de compras e contratos devem ter letras legíveis e explicação simples. Você nunca é obrigado a aceitar o que não entendeu.</p>
+                </div>
+            </section>
+
+            <section class="section-block" id="golpes">
+                <h2 class="section-title">🚨 Como Saber se estou caindo em um Golpe?</h2>
+                <p style="margin-bottom: 15px;">Fique atento a estas <strong>atitudes suspeitas</strong>. Se acontecer algo assim, pare imediatamente:</p>
+
+                <div class="alert-card">
+                    <div class="alert-card-title">⚠️ Pressa ou Urgência Excessiva</div>
+                    <p>O golpista diz que "é só hoje", "vai perder o benefício" ou "precisa transferir em 5 minutos". Ele faz isso para você não ter tempo de pensar.</p>
+                </div>
+
+                <div class="alert-card">
+                    <div class="alert-card-title">⚠️ Pedido de Segredo</div>
+                    <p>Frases como <i>"Não conte para ninguém da sua família"</i> ou <i>"Isso é um segredo nosso"</i> são marcas registradas de golpistas.</p>
+                </div>
+
+                <div class="alert-card">
+                    <div class="alert-card-title">⚠️ Instalação de "Aplicativos de Suporte"</div>
+                    <p>Se ligarem dizendo que seu celular está com vírus e pedirem para você baixar um aplicativo para "consertar", desligue. É para invadir o seu aparelho!</p>
+                </div>
+
+                <div class="alert-card">
+                    <div class="alert-card-title">⚠️ Promoções Estranhas ou Prêmios Surpresa</div>
+                    <p>Ganhou um prêmio de um sorteio que você nunca se inscreveu? Para receber pedem uma "taxa"? Isso é golpe!</p>
+                </div>
+            </section>
+
+            <section class="emergency-section" id="ajuda">
+                <h2>📞 Precisa de Ajuda Rápida?</h2>
+                <p>Se você desconfia que caiu em um golpe ou precisa de auxílio imediato, siga estes passos:</p>
+
+                <div style="text-align: left; margin-top: 15px; background: var(--card-bg); padding: 15px; border-radius: 12px; border: 1px solid var(--border-color);">
+                    <ol style="padding-left: 20px; line-height: 2;">
+                        <li><strong>Avise alguém de confiança:</strong> Fale imediatamente com um filho, parente ou amigo próximo.</li>
+                        <li><strong>Ligue para seu Banco:</strong> Peça para bloquear cartões e senhas.</li>
+                        <li><strong>Registre uma ocorrência policial:</strong> É rápido e importante.</li>
+                    </ol>
+                </div>
+
+                <div class="emergency-buttons">
+                    <a href="tel:190" class="btn-call">
+                        📞 Ligar Polícia (190)
+                    </a>
+                    <a href="tel:181" class="btn-call secondary">
+                        📞 Disque Denúncia (181)
+                    </a>
+                </div>
+            </section>
+
+        </div>
+
+        <footer>
+            <p>Guia de Segurança Digital para Idosos • Desenvolvido com acessibilidade máxima.</p>
+            <p style="margin-top: 5px;">Compartilhe este guia com quem você ama!</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
